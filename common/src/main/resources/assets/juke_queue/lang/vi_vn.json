@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "Trước",
+  "juke_queue.local": "Thư mục nhạc",
+  "juke_queue.vanilla": "Nhạc Minecraft",
+  "juke_queue.folder_hint": "Thêm tệp WAV, AIFF hoặc AU vào thư mục music.",
+  "juke_queue.open": "Mở tệp",
+  "juke_queue.play": "Phát",
+  "juke_queue.pause": "Tạm dừng",
+  "juke_queue.resume": "Tiếp tục",
+  "juke_queue.stop": "Dừng",
+  "juke_queue.next": "Tiếp",
+  "juke_queue.queue": "Hàng đợi",
+  "juke_queue.playing": "Đang phát",
+  "juke_queue.paused": "Đã tạm dừng",
+  "juke_queue.empty": "Chọn bài hát hoặc danh sách phát",
+  "juke_queue.invalid": "Không đọc được danh sách phát.",
+  "juke_queue.failed": "Kiểm tra tệp và đầu ra âm thanh."
+}

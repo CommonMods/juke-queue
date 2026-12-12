@@ -1,0 +1,72 @@
+import groovy.json.JsonSlurper
+
+def repo = projectDir.parentFile.parentFile
+def metadata = new Properties()
+file("../../versions/mod.properties").withInputStream { metadata.load(it) }
+def targets = new JsonSlurper().parse(file("../../versions/targets.json"))
+def mc = providers.gradleProperty("mc").getOrElse("1.20.1")
+def target = targets[mc]
+def loader = projectDir.name
+if (!target?.containsKey(loader)) throw new GradleException("No target for $loader $mc")
+ext.minecraftVersion = mc
+ext.loaderVersion = target[loader]
+ext.fabricApiVersion = target.fabricApi
+ext.modId = metadata.modId
+group = "org.commonmods"
+version = metadata.modVersion
+base.archivesName = "${rootProject.name}-${loader}-mc${mc}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(target.java as int)
+repositories { mavenCentral() }
+
+// Later adapters override individual files, leaving unaffected code shared.
+def generations = ['base', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3', '26.4']
+def index = mc == '1.20.1' ? 0 : generations.indexOf(mc)
+if (index < 0) throw new GradleException("Missing adapter for $mc")
+def overlay = tasks.register('prepareAdapter', Sync) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    generations[0..index].reverseEach { generation ->
+        from(new File(repo, "minecraft/$generation/src/main"))
+    }
+    into(layout.buildDirectory.dir('adapter'))
+}
+sourceSets.main.java {
+    srcDir new File(repo, 'common/src/main/java')
+    srcDir layout.buildDirectory.dir('adapter/java')
+}
+sourceSets.main.resources {
+    srcDir new File(repo, 'common/src/main/resources')
+    srcDir layout.buildDirectory.dir('adapter/resources')
+}
+tasks.withType(JavaCompile).configureEach {
+    dependsOn overlay
+    options.encoding = 'UTF-8'
+}
+processResources {
+    dependsOn overlay
+    def values = metadata + [mc: mc, jdk: target.java, loader: target[loader]]
+    inputs.properties values
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand values }
+    if (loader == 'forge') {
+        filesMatching("**/${modId}.mixins.json") {
+            filter { line -> line.replaceFirst('^[{]', '{ "refmap": "' + modId + '.refmap.json",') }
+        }
+    }
+}
+tasks.withType(Jar).configureEach {
+    from(new File(repo, 'LICENSE'))
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// The smoke hook is compiled only for a development launch.
+if (providers.gradleProperty('smoke').isPresent()) {
+    sourceSets.main.java.srcDir new File(repo, 'tests/client')
+    processResources {
+        inputs.property 'smoke', true
+        filesMatching("**/${modId}.mixins.json") {
+            filter { line -> line.replace('"client": [', '"client": ["ClientSmoke",') }
+        }
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+}

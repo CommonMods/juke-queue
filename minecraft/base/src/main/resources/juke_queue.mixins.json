@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.commonmods.jukequeue.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MusicManagerMixin",
+    "SoundOptionsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

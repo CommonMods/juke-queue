@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "Anterior",
+  "juke_queue.local": "Pasta de músicas",
+  "juke_queue.vanilla": "Músicas do Minecraft",
+  "juke_queue.folder_hint": "Adicione WAV, AIFF ou AU à pasta music.",
+  "juke_queue.open": "Abrir arquivos",
+  "juke_queue.play": "Reproduzir",
+  "juke_queue.pause": "Pausar",
+  "juke_queue.resume": "Retomar",
+  "juke_queue.stop": "Parar",
+  "juke_queue.next": "Próxima",
+  "juke_queue.queue": "Fila",
+  "juke_queue.playing": "Tocando",
+  "juke_queue.paused": "Em pausa",
+  "juke_queue.empty": "Escolha músicas ou uma playlist",
+  "juke_queue.invalid": "Não foi possível ler a playlist.",
+  "juke_queue.failed": "Verifique o arquivo e a saída de áudio."
+}

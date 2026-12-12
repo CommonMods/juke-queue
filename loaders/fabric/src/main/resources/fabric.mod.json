@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "juke_queue",
+  "version": "${modVersion}",
+  "name": "Juke Queue",
+  "description": "Play local music and Minecraft soundtracks in an in-game music player.",
+  "authors": [
+    "CommonMods"
+  ],
+  "contact": {
+    "sources": "https://github.com/CommonMods/juke-queue",
+    "issues": "https://github.com/CommonMods/juke-queue/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "juke_queue.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "=${mc}",
+    "java": ">=${jdk}",
+    "fabric-api": "*"
+  },
+  "icon": "assets/juke_queue/icon.png"
+}
