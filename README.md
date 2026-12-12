@@ -6,7 +6,9 @@ Play Minecraft music on demand or queue local music while you play. This early c
 
 [日本語](docs/ja.md) · [Português do Brasil](docs/pt-BR.md) · [Deutsch](docs/de.md) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh-CN.md) · [한국어](docs/ko.md) · [Русский](docs/ru.md) · [Tiếng Việt](docs/vi.md)
 
-![Juke Queue in use](docs/preview.png)
+![Choosing music and skipping tracks in Minecraft](docs/demo.gif)
+
+[View a still screenshot](docs/preview.png)
 
 ## In Minecraft
 
