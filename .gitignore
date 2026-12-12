@@ -1,4 +1,3 @@
-/.ai/
 .gradle/
 .idea/
 *.iml
@@ -11,3 +10,5 @@ runs/
 .DS_Store
 Thumbs.db
 .env
+__pycache__/
+*.pyc
