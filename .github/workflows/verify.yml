@@ -1,0 +1,19 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    uses: CommonMods/.github/.github/workflows/verify.yml@e941b031079e441c8a81a595a12475efa6919e7a
+    with:
+      clients: true
+      smoke: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}

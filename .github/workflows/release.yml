@@ -1,0 +1,35 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      loader:
+        description: Mod loader
+        type: choice
+        options: [fabric]
+        required: true
+      mc:
+        description: Minecraft version
+        type: string
+        default: '1.20.1'
+        required: true
+      preview:
+        description: Validate only, without uploading files
+        type: boolean
+        default: true
+      changelog:
+        description: Release notes shared by all builds for this tag
+        type: string
+permissions:
+  contents: read
+jobs:
+  deliver:
+    permissions:
+      contents: write
+      actions: read
+    uses: CommonMods/.github/.github/workflows/deliver.yml@e941b031079e441c8a81a595a12475efa6919e7a
+    with:
+      workflows_sha: e941b031079e441c8a81a595a12475efa6919e7a
+      loader: ${{ inputs.loader }}
+      mc: ${{ inputs.mc }}
+      preview: ${{ inputs.preview }}
+      changelog: ${{ inputs.changelog }}

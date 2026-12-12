@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+loader=${1:?loader required}
+game=${2:?Minecraft version required}
+shift 2
+case "$loader" in
+  forge) wrapper=./loaders/forge/gradlew ;;
+  fabric|neoforge) wrapper=./gradlew ;;
+  *) echo "Unknown loader: $loader" >&2; exit 2 ;;
+esac
+exec "$wrapper" -p "loaders/$loader" "-Pmc=$game" "$@"
