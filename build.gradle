@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+}
+
+repositories { mavenCentral() }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+sourceSets {
+    main.java.srcDirs = ['common/src/main/java']
+    test.java.srcDirs = ['common/src/test/java']
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test { useJUnitPlatform() }
+
+// Only loader projects produce installable mods.
+jar.enabled = false

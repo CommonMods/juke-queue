@@ -1,0 +1,13 @@
+/.ai/
+.gradle/
+.idea/
+*.iml
+build/
+out/
+run/
+runs/
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+.env
