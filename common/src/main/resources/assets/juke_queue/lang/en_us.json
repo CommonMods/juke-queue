@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "Previous",
+  "juke_queue.local": "Music folder",
+  "juke_queue.vanilla": "Minecraft music",
+  "juke_queue.folder_hint": "Add WAV, AIFF or AU tracks to the music folder.",
+  "juke_queue.open": "Open files",
+  "juke_queue.play": "Play",
+  "juke_queue.pause": "Pause",
+  "juke_queue.resume": "Resume",
+  "juke_queue.stop": "Stop",
+  "juke_queue.next": "Next",
+  "juke_queue.queue": "Queue",
+  "juke_queue.playing": "Playing",
+  "juke_queue.paused": "Paused",
+  "juke_queue.empty": "Choose tracks or a playlist",
+  "juke_queue.invalid": "Can’t read this playlist.",
+  "juke_queue.failed": "Can’t play this track. Check the file and audio output."
+}

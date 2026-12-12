@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "이전",
+  "juke_queue.local": "음악 폴더",
+  "juke_queue.vanilla": "Minecraft 음악",
+  "juke_queue.folder_hint": "music 폴더에 WAV, AIFF, AU 파일을 넣으세요.",
+  "juke_queue.open": "파일 열기",
+  "juke_queue.play": "재생",
+  "juke_queue.pause": "일시 정지",
+  "juke_queue.resume": "계속",
+  "juke_queue.stop": "정지",
+  "juke_queue.next": "다음",
+  "juke_queue.queue": "재생 목록",
+  "juke_queue.playing": "재생 중",
+  "juke_queue.paused": "일시 정지됨",
+  "juke_queue.empty": "노래 또는 재생 목록을 선택하세요",
+  "juke_queue.invalid": "재생 목록을 읽을 수 없습니다.",
+  "juke_queue.failed": "파일과 오디오 출력을 확인하세요."
+}

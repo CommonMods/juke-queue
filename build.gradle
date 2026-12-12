@@ -10,6 +10,7 @@ java {
 
 sourceSets {
     main.java.srcDirs = ['common/src/main/java']
+    main.resources.srcDirs = ['common/src/main/resources']
     test.java.srcDirs = ['common/src/test/java']
 }
 
@@ -21,6 +22,28 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 test { useJUnitPlatform() }
+
+// Keep the desktop preview and game translations in sync.
+processResources {
+    doLast {
+        fileTree(new File(destinationDir, 'assets/juke_queue/lang')).matching {
+            include '*.json'
+        }.each { localeFile ->
+            def language = localeFile.name.split('_')[0]
+            def suffix = language == 'en' ? '' : "_${language}"
+            def strings = new groovy.json.JsonSlurper().parse(localeFile, 'UTF-8')
+            def bundle = new File(destinationDir, "Player${suffix}.properties")
+            bundle.setText(strings.collect { k, v -> "${k}=${v}" }.join('\n') + '\n', 'UTF-8')
+        }
+    }
+}
+
+tasks.register('runPlayer', JavaExec) {
+    group = 'application'
+    description = 'Open the local music player.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.commonmods.jukequeue.PlayerWindow'
+}
 
 // Only loader projects produce installable mods.
 jar.enabled = false

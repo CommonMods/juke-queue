@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "前へ",
+  "juke_queue.local": "音楽フォルダ",
+  "juke_queue.vanilla": "Minecraft の音楽",
+  "juke_queue.folder_hint": "music フォルダに WAV、AIFF、AU を追加してください。",
+  "juke_queue.open": "ファイルを開く",
+  "juke_queue.play": "再生",
+  "juke_queue.pause": "一時停止",
+  "juke_queue.resume": "再開",
+  "juke_queue.stop": "停止",
+  "juke_queue.next": "次へ",
+  "juke_queue.queue": "再生リスト",
+  "juke_queue.playing": "再生中",
+  "juke_queue.paused": "一時停止中",
+  "juke_queue.empty": "曲またはプレイリストを選択",
+  "juke_queue.invalid": "プレイリストを読み込めません。",
+  "juke_queue.failed": "ファイルと音声出力を確認してください。"
+}

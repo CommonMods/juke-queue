@@ -1,0 +1,18 @@
+{
+  "juke_queue.previous": "Назад",
+  "juke_queue.local": "Папка музыки",
+  "juke_queue.vanilla": "Музыка Minecraft",
+  "juke_queue.folder_hint": "Добавьте WAV, AIFF или AU в папку music.",
+  "juke_queue.open": "Открыть",
+  "juke_queue.play": "Играть",
+  "juke_queue.pause": "Пауза",
+  "juke_queue.resume": "Продолжить",
+  "juke_queue.stop": "Стоп",
+  "juke_queue.next": "Далее",
+  "juke_queue.queue": "Очередь",
+  "juke_queue.playing": "Воспроизведение",
+  "juke_queue.paused": "Пауза",
+  "juke_queue.empty": "Выберите треки или плейлист",
+  "juke_queue.invalid": "Не удалось прочитать плейлист.",
+  "juke_queue.failed": "Проверьте файл и устройство вывода."
+}
